@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KB Fashion | משימות יומיות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Heebo:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --cream: #faf8f5;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a8;
+    --gold-glow: rgba(201, 169, 110, 0.15);
+    --rose: #d4a0a0;
+    --sage: #8fa68f;
+    --check-green: #5a8a5a;
+    --border: rgba(26, 26, 26, 0.08);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grain texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Gold accent line at top */
+  .top-accent {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 44px;
+    animation: fadeDown 0.8s ease;
+  }
+
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .logo-mark span {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .header h1 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .header .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .header .date-display {
+    font-size: 14px;
+    font-weight: 300;
+    color: #999;
+    direction: ltr;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+    opacity: 0.5;
+  }
+
+  /* Progress Section */
+  .progress-section {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .progress-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #888;
+  }
+
+  .progress-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .progress-count span {
+    color: var(--gold);
+  }
+
+  .progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #f0ede8;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 3px;
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    width: 0%;
+  }
+
+  .celebration {
+    text-align: center;
+    padding: 12px 0 4px;
+    font-size: 14px;
+    color: var(--check-green);
+    font-weight: 500;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.4s ease;
+  }
+
+  .celebration.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Task List */
+  .task-list {
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .task-item {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .task-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .task-item.checked {
+    background: #fcfbf9;
+    border-color: transparent;
+  }
+
+  .task-item.checked .task-text {
+    color: #bbb;
+    text-decoration: line-through;
+    text-decoration-color: var(--gold-light);
+    text-decoration-thickness: 1.5px;
+  }
+
+  .task-item.checked .task-assignee {
+    opacity: 0.4;
+  }
+
+  /* Custom Checkbox */
+  .checkbox-wrapper {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    position: relative;
+  }
+
+  .checkbox-wrapper input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .checkbox-visual {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #d4d0c8;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    background: white;
+  }
+
+  .checkbox-visual svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: white;
+  }
+
+  .task-item.checked .checkbox-visual {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 2px 8px rgba(201, 169, 110, 0.3);
+  }
+
+  .task-item.checked .checkbox-visual svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Task Content */
+  .task-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .task-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+    transition: all 0.3s ease;
+  }
+
+  .task-assignee {
+    font-size: 12px;
+    color: var(--rose);
+    font-weight: 400;
+    margin-top: 2px;
+    transition: opacity 0.3s ease;
+  }
+
+  .task-category {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .cat-work { background: #f0ede8; color: #8a7e6b; }
+  .cat-personal { background: #e8f0e8; color: #6b8a6b; }
+  .cat-calls { background: #f0e8e8; color: #8a6b6b; }
+  .cat-admin { background: #e8e8f0; color: #6b6b8a; }
+
+  /* Completion Ripple */
+  .task-item .ripple {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%), var(--gold-glow) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  .task-item.just-checked .ripple {
+    opacity: 1;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    animation: fadeUp 0.6s ease 0.6s both;
+  }
+
+  .footer-name {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .footer-line {
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    margin: 14px auto 0;
+    opacity: 0.4;
+  }
+
+  .reset-btn {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #ccc;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Heebo', sans-serif;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+    padding: 6px 12px;
+  }
+
+  .reset-btn:hover {
+    color: var(--gold);
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .container { padding: 28px 16px 48px; }
+    .header h1 { font-size: 24px; }
+    .task-item { padding: 14px 16px; gap: 12px; }
+    .task-category { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-accent"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+  <header class="header">
+    <div class="logo-mark"><span>KB</span></div>
+    <h1>משימות להיום</h1>
+    <div class="subtitle">Daily Tasks</div>
+    <div class="date-display" id="dateDisplay"></div>
+    <div class="divider"></div>
+  </header>
+
+  <div class="progress-section">
+    <div class="progress-top">
+      <span class="progress-label">התקדמות היומית</span>
+      <span class="progress-count"><span id="doneCount">0</span> / <span id="totalCount">0</span></span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="celebration" id="celebration">&#10024; כל הכבוד! סיימת את כל המשימות להיום &#10024;</div>
+  </div>
+
+  <div class="task-list" id="taskList"></div>
+
+  <footer class="footer">
+    <div class="footer-name">חני שטרן</div>
+    <div class="footer-title">CEO &middot; KB Fashion</div>
+    <div class="footer-line"></div>
+    <button class="reset-btn" id="resetBtn">&#8634; איפוס משימות</button>
+  </footer>
+</div>
+
+<script>
+const TASKS = [
+  { id: 1,  text: "הדפסת קטלוגים", assignee: "", cat: "work" },
+  { id: 2,  text: "הדפסת משוויצונים", assignee: "", cat: "work" },
+  { id: 3,  text: "אורנה \u2013 חלוקה יונייטד", assignee: "אורנה", cat: "work" },
+  { id: 4,  text: "פגישה עם עמילי מכס: נוי ויונתן", assignee: "נוי, יונתן", cat: "work" },
+  { id: 5,  text: "לפתוח תקלה בוריפון", assignee: "חנה", cat: "calls" },
+  { id: 6,  text: "סידור הטבת מועדון", assignee: "חנה", cat: "admin" },
+  { id: 7,  text: "פרסום עיתונים \u2013 כל העיתונים", assignee: "הודה, מוטי", cat: "work" },
+  { id: 8,  text: "שוקי \u2013 בדיקה רווחה קרית ספר", assignee: "שוקי", cat: "work" },
+  { id: 9,  text: "שליחת יעדים חדשים עדכניים", assignee: "", cat: "admin" },
+  { id: 10, text: "לבדוק מיילים והודעות", assignee: "", cat: "admin" },
+  { id: 11, text: "לסיים משימה חשובה מהעבודה", assignee: "", cat: "work" },
+  { id: 12, text: "להתקשר ללקוח / ספק", assignee: "", cat: "calls" },
+  { id: 13, text: "לסדר מסמכים או קבצים", assignee: "", cat: "admin" },
+  { id: 14, text: "לקנות דברים שצריך לבית", assignee: "", cat: "personal" },
+  { id: 15, text: "לתכנן את המשימות למחר", assignee: "", cat: "personal" },
+  { id: 16, text: "זמן לעצמי / מנוחה", assignee: "", cat: "personal" }
+];
+
+const CAT_LABELS = {
+  work: "עבודה",
+  personal: "אישי",
+  calls: "שיחות",
+  admin: "ניהול"
+};
+
+const STORAGE_KEY = "kb_tasks_state";
+
+function getToday() {
+  const d = new Date();
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  return d.toLocaleDateString('he-IL', options);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const today = new Date().toDateString();
+      if (parsed.date === today) return parsed.checked;
+    }
+  } catch(e) {}
+  return {};
+}
+
+function saveState(checked) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      date: new Date().toDateString(),
+      checked
+    }));
+  } catch(e) {}
+}
+
+function render() {
+  const list = document.getElementById('taskList');
+  const checked = loadState();
+  list.innerHTML = '';
+
+  TASKS.forEach((task, i) => {
+    const isChecked = !!checked[task.id];
+    const item = document.createElement('div');
+    item.className = `task-item${isChecked ? ' checked' : ''}`;
+    item.style.animationDelay = `${0.4 + i * 0.04}s`;
+
+    item.innerHTML = `
+      <div class="ripple"></div>
+      <label class="checkbox-wrapper">
+        <input type="checkbox" ${isChecked ? 'checked' : ''} data-id="${task.id}">
+        <div class="checkbox-visual">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2.5 7 5.8 10.5 11.5 4"></polyline>
+          </svg>
+        </div>
+      </label>
+      <div class="task-content">
+        <div class="task-text">${task.text}</div>
+        ${task.assignee ? `<div class="task-assignee">${task.assignee}</div>` : ''}
+      </div>
+      <span class="task-category cat-${task.cat}">${CAT_LABELS[task.cat]}</span>
+    `;
+
+    const checkbox = item.querySelector('input');
+    const handleToggle = (e) => {
+      e.stopPropagation();
+      const state = loadState();
+      const newVal = !state[task.id];
+      state[task.id] = newVal || undefined;
+      if (!newVal) delete state[task.id];
+      saveState(state);
+
+      if (newVal) {
+        item.classList.add('checked', 'just-checked');
+        checkbox.checked = true;
+        setTimeout(() => item.classList.remove('just-checked'), 600);
+      } else {
+        item.classList.remove('checked');
+        checkbox.checked = false;
+      }
+      updateProgress(state);
+    };
+
+    checkbox.addEventListener('change', handleToggle);
+    item.addEventListener('click', (e) => {
+      if (e.target !== checkbox) {
+        handleToggle(e);
+      }
+    });
+
+    list.appendChild(item);
+  });
+
+  updateProgress(checked);
+}
+
+function updateProgress(checked) {
+  const done = Object.keys(checked).filter(k => checked[k]).length;
+  const total = TASKS.length;
+  const pct = total > 0 ? (done / total) * 100 : 0;
+
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('progressBar').style.width = pct + '%';
+
+  const celeb = document.getElementById('celebration');
+  if (done === total && total > 0) {
+    celeb.classList.add('visible');
+    launchConfetti();
+  } else {
+    celeb.classList.remove('visible');
+  }
+}
+
+// Mini confetti
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  const colors = ['#c9a96e', '#e8d5a8', '#d4a0a0', '#8fa68f', '#1a1a1a'];
+
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+      y: canvas.height / 2,
+      vx: (Math.random() - 0.5) * 12,
+      vy: Math.random() * -14 - 4,
+      size: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * 360,
+      rotSpeed: (Math.random() - 0.5) * 10,
+      life: 1
+    });
+  }
+
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+
+    particles.forEach(p => {
+      if (p.life <= 0) return;
+      alive = true;
+      p.x += p.vx;
+      p.vy += 0.25;
+      p.y += p.vy;
+      p.rotation += p.rotSpeed;
+      p.life -= 0.012;
+      p.vx *= 0.99;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation * Math.PI / 180);
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+    });
+
+    frame++;
+    if (alive && frame < 180) requestAnimationFrame(animate);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  animate();
+}
+
+// Init
+document.getElementById('dateDisplay').textContent = getToday();
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('לאפס את כל המשימות?')) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
